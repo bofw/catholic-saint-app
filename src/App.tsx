@@ -1,59 +1,99 @@
-import { useState } from 'react';
-import { SaintCard } from './components/SaintCard';
-import { DatePicker } from './components/DatePicker';
-import { getSaintByDate } from './data/saints';
+import { Component, Suspense, useEffect, type ReactNode } from 'react'
+import { AboutPage } from './components/AboutPage'
+import { DayPage } from './components/DayPage'
+import { PrayersPage } from './components/PrayersPage'
+import { SaintsPage } from './components/SaintsPage'
+import { SaintView } from './components/SaintView'
+import { useSaints } from './lib/data'
+import { monthDay } from './lib/dates'
+import { useRoute, type Route } from './lib/route'
+import { useToday } from './lib/useToday'
 
-function App() {
-  const [selectedDate, setSelectedDate] = useState(new Date());
-
-  const monthDay = `${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
-  const saint = getSaintByDate(monthDay);
-
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f5f5dc] to-white">
-      {/* Header */}
-      <header className="bg-gradient-to-r from-[#722f37] to-[#1e3a5f] text-white py-6 shadow-lg">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-serif font-bold">
-            Saint of the Day
-          </h1>
-          <p className="text-[#d4af37] mt-2">
-            Discover the lives and teachings of Catholic saints
-          </p>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="container mx-auto px-4 py-8">
-        <DatePicker selectedDate={selectedDate} onDateChange={setSelectedDate} />
-
-        {saint ? (
-          <SaintCard saint={saint} />
-        ) : (
-          <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8 text-center">
-            <div className="text-6xl mb-4">🕊️</div>
-            <h2 className="text-2xl font-serif text-[#722f37] mb-2">
-              No Saint Found
-            </h2>
-            <p className="text-gray-600">
-              We don't have a saint entry for this date yet.
-              Try navigating to another day to explore more saints.
-            </p>
-          </div>
-        )}
+class LoadError extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <main className="column page">
+        <h1>This page didn’t load</h1>
+        <p>Check your connection, then try again.</p>
+        <button type="button" className="button" onClick={() => window.location.reload()}>
+          Try again
+        </button>
       </main>
-
-      {/* Footer */}
-      <footer className="bg-[#1e3a5f] text-white py-4 mt-auto">
-        <div className="container mx-auto px-4 text-center text-sm">
-          <p>
-            Built with faith and devotion •
-            <span className="text-[#d4af37]"> Ad Majorem Dei Gloriam</span>
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
+    )
+  }
 }
 
-export default App;
+function SaintPage({ saintKey }: { saintKey: string }) {
+  const saint = useSaints()[saintKey]
+  return (
+    <main className="column page">
+      <a className="back" href="#saints">
+        All saints
+      </a>
+      {saint ? (
+        <>
+          {/^\d/.test(saintKey) && <p className="facts">{monthDay(saintKey)}</p>}
+          <SaintView saint={saint} level="h1" />
+        </>
+      ) : (
+        <h1>There’s no saint at this address</h1>
+      )}
+    </main>
+  )
+}
+
+function Page({ route, today }: { route: Route; today: string }) {
+  switch (route.page) {
+    case 'saints':
+      return <SaintsPage today={today} />
+    case 'saint':
+      return <SaintPage saintKey={route.key} />
+    case 'prayers':
+      return <PrayersPage today={today} />
+    case 'about':
+      return <AboutPage />
+    default:
+      return <DayPage date={route.date ?? today} tab={route.tab} today={today} />
+  }
+}
+
+const MENU = [
+  ['day', '#today', 'Today'],
+  ['saints', '#saints', 'Saints'],
+  ['prayers', '#prayers', 'Prayers'],
+  ['about', '#about', 'About'],
+]
+
+export default function App() {
+  const route = useRoute()
+  const today = useToday()
+  const place = JSON.stringify([route.page, 'tab' in route && route.tab, 'date' in route && route.date, 'key' in route && route.key])
+  const section = route.page === 'saint' ? 'saints' : route.page
+
+  useEffect(() => {
+    // Braces matter: some browsers return a promise here, which React would take for a clean-up function.
+    window.scrollTo(0, 0)
+  }, [place])
+
+  return (
+    <>
+      <LoadError key={place}>
+        <Suspense fallback={<div className="loading" role="status">Loading…</div>}>
+          <Page route={route} today={today} />
+        </Suspense>
+      </LoadError>
+      <nav className="menu" aria-label="Main">
+        {MENU.map(([page, href, label]) => (
+          <a key={page} href={href} aria-current={section === page ? 'page' : undefined}>
+            {label}
+          </a>
+        ))}
+      </nav>
+    </>
+  )
+}
