@@ -125,8 +125,12 @@ export function parseCitation(citation) {
   return { book, ranges }
 }
 
-/** Looks a citation up in a parsed Bible: { book: { chapter: { verse: text } } }. */
-export function lookUp(bible, citation) {
+/**
+ * Looks a citation up in a parsed Bible: { book: { chapter: { verse: text } } }.
+ * Set `english` when the citation already has the verse numbers of English Bibles.
+ */
+export function lookUp(bible, citation, { english = false } = {}) {
+  const convert = english ? (_book, chapter, verse) => [[chapter, verse]] : toWeb
   const { book, ranges } = parseCitation(citation)
   const chapters = bible[book]
   const seen = new Set()
@@ -141,11 +145,11 @@ export function lookUp(bible, citation) {
   }
   for (const [[c1, v1], [c2, v2]] of ranges) {
     if (c1 === c2) {
-      for (let v = v1; v <= v2; v++) toWeb(book, c1, v).forEach(([c, w]) => push(c, w))
+      for (let v = v1; v <= v2; v++) convert(book, c1, v).forEach(([c, w]) => push(c, w))
       continue
     }
-    const [ec, ev] = toWeb(book, c2, v2).at(-1)
-    let [c, v] = toWeb(book, c1, v1)[0]
+    const [ec, ev] = convert(book, c2, v2).at(-1)
+    let [c, v] = convert(book, c1, v1)[0]
     while (c < ec || (c === ec && v <= ev)) {
       if (chapters[c]?.[v] === undefined && c < ec) {
         c += 1

@@ -29,12 +29,14 @@ const OFFICIAL = 'https://readings.livingwithchrist.ca/'
 const CHOICES: Record<string, string> = {
   '12-24': 'These are for the morning Mass. The Christmas Mass this evening has its own readings.',
   '12-25': 'Christmas has readings for four Masses: the vigil, the night, dawn and the day. These are for the day.',
+  '2026-12-27':
+    'Your parish may use the other set for this feast: Sirach 3:2–6, 12–14; Psalm 128; Colossians 3:12–21. The Gospel is the same.',
   '11-02': 'Other readings may be chosen for All Souls’ Day, so your parish may use different ones.',
 }
 
 export function ReadingsView({ date, today }: { date: string; today: string }) {
   const day = useReadings(date)
-  const choice = CHOICES[date.slice(5)]
+  const choice = CHOICES[date] ?? CHOICES[date.slice(5)]
   return (
     <div className="readings">
       {choice && <p className="choice">{choice}</p>}
@@ -45,9 +47,9 @@ export function ReadingsView({ date, today }: { date: string; today: string }) {
         </p>
         <p>
           <a href={OFFICIAL} target="_blank" rel="noreferrer">
-            Read today’s Mass in the Canadian wording
-          </a>{' '}
-          at Living with Christ{date !== today && '. That page opens on today’s date, not the one you’re viewing'}.
+            Read the Canadian wording at Living with Christ
+          </a>
+          {date === today ? '.' : '. It opens on today, so choose this date in its calendar. It only goes a few weeks ahead.'}
         </p>
       </div>
       <nav className="citations" aria-label="Readings">

@@ -24,6 +24,10 @@ export function AboutPage() {
 
       <h2>The readings</h2>
       <p>
+        The first readings, second readings and Gospels were checked against the Canadian bishops’ calendar for 2026–2027.
+        It doesn’t list the psalms, so those follow the US Lectionary, except where Canada’s first reading is different.
+      </p>
+      <p>
         The translation is the World English Bible, British Edition, which is in the public domain. At Mass in Canada you’ll
         hear the New Revised Standard Version, as adapted for the Canadian Lectionary. That text is under copyright, so the
         app links to it instead of printing it. The psalm’s response isn’t shown, and where the Lectionary uses part of a

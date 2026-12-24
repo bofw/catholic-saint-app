@@ -6,7 +6,8 @@ eBible.org, and may be used only for unaltered text.
 
 **Mass reading references.** `scripts/data/citations.json` is taken from
 [cpbjr/catholic-readings-api](https://github.com/cpbjr/catholic-readings-api), under the MIT License below. Changes for
-Canada are in `scripts/data/corrections.mjs`. Only the references are used, never the Lectionary's text.
+Canada are in `scripts/data/corrections.mjs`, made after checking against the
+[liturgical calendar for 2026–2027](https://www.cccb.ca/wp-content/uploads/2024/10/2026-2027.pdf), © Concacan Inc. Only the references are used, never the Lectionary's text.
 
 **Calendar.** Generated with [romcal](https://github.com/romcal/romcal), MIT License.
 

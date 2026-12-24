@@ -50,6 +50,14 @@ describe('the saints', () => {
 })
 
 describe('the Mass readings', () => {
+  it('follows the Canadian bishops’ calendar where it differs from the US', () => {
+    const cites = (date: string) =>
+      read<Record<string, DayReadings>>(`readings-${date.slice(0, 7)}`)[date].readings.map((r) => r.cite)
+    expect(cites('2026-12-23')[0]).toBe('Malachi 3:1–4; 4:5–6')
+    expect(cites('2027-05-06')).toEqual(['2 Timothy 4:1–5', 'Psalm 96:1–2a, 2b–3, 7–8a, 10', 'John 10:11–16'])
+    expect(cites('2027-11-25')[0]).toBe('Daniel 6:11–28')
+  })
+
   it('has a first reading, a psalm and a Gospel with text for every date', () => {
     for (const date of dates) {
       const { readings } = read<Record<string, DayReadings>>(`readings-${date.slice(0, 7)}`)[date]

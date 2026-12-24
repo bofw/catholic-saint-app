@@ -100,14 +100,17 @@ async function calendar() {
 const LABELS = ['First reading', 'Psalm', 'Second reading', 'Gospel']
 
 function readings(date, citations, bible) {
-  const row = (!US && CANADA[date]) || FIXES[date] || citations[date]
+  const row = FIXES[date] ?? citations[date]
   if (!row) throw new Error(`No readings for ${date}`)
-  return row.flatMap((raw, i) => {
+  const canada = (!US && CANADA[date]) || {}
+  return ['first', 'psalm', 'second', 'gospel'].flatMap((part, i) => {
+    const change = canada[part]
+    const [raw, web] = Array.isArray(change) ? change : [change ?? row[i]]
     if (!raw) return []
     const clean = SPELLING[raw] ?? raw.trim().replace(/\.$/, '')
     // "5:21-43 or 5:21-24, 35b-43": show the long form and mention the short one.
     const [cite, shorter] = clean.split(' or ')
-    const verses = lookUp(bible, WEB_VERSES[cite] ?? cite)
+    const verses = lookUp(bible, web ?? WEB_VERSES[cite] ?? cite, { english: change !== undefined && part !== 'psalm' })
     // Responsorial texts from other books ("Luke 1:46-47") are canticles.
     const label = i === 1 && !cite.startsWith('Psalm') ? 'Canticle' : LABELS[i]
     return [{ label, cite: cite.replace(/-+/g, '–'), ...(shorter && { shorter: shorter.replace(/-/g, '–') }), verses }]
