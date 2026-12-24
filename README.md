@@ -18,5 +18,4 @@ npm run data     # rebuild public/data after changing the content or the calenda
 - **Bible text:** the app shows the World English Bible, British Edition, because the translations read at Mass are
   under copyright. See [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
-The site is published by `.github/workflows/pages.yml` each time `main` changes, once Settings > Pages > Source is set
-to "GitHub Actions".
+Vercel publishes `main` at https://catholic-saint-app.vercel.app and makes a preview of each pull request.

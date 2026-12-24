@@ -31,7 +31,7 @@ function offline(): Plugin {
   }
 }
 
-// Relative paths, so the build works at any address, including a GitHub Pages subfolder.
+// Relative paths, so the build works at any address, including a subfolder.
 export default defineConfig({
   base: './',
   plugins: [react(), offline()],
