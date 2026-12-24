@@ -257,6 +257,13 @@ small {
   margin-bottom: 20px;
   font: 18px/1.4 var(--sans);
 }
+.translation {
+  margin-bottom: 20px;
+  font: 18px/1.4 var(--sans);
+}
+.translation p + p {
+  margin-top: 8px;
+}
 .citations {
   display: grid;
   border-bottom: 1px solid var(--rule);

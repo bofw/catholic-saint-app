@@ -67,7 +67,7 @@ export function DayPage({ date, tab, today }: { date: string; tab: Tab; today: s
       <main className="column">
         {tab === 'readings' ? (
           day ? (
-            <ReadingsView date={date} />
+            <ReadingsView date={date} today={today} />
           ) : (
             <p className="note">The Mass readings for this date aren’t in the app yet. They run from December 2026 to December 2027.</p>
           )

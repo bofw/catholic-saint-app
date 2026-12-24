@@ -12,7 +12,8 @@ npm run data     # rebuild public/data after changing the content or the calenda
 ```
 
 - **Saints:** edit the files in [`content/`](content/README.md), then run `npm run data`.
-- **Calendar:** `CALENDAR=us npm run data` switches to the United States.
+- **Calendar:** `CALENDAR=us npm run data` switches to the United States. The notes on the readings and About pages
+  are written for Canada, so change those too.
 - **Mass readings:** they run from 1 December 2026 to 31 December 2027. To go further, add references to
   `scripts/data/citations.json` and move the end date in `scripts/build-data.mjs`.
 - **Bible text:** the app shows the World English Bible, British Edition, because the translations read at Mass are

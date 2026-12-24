@@ -24,10 +24,10 @@ export function AboutPage() {
 
       <h2>The readings</h2>
       <p>
-        The passages are the ones appointed for Mass. The translation is the World English Bible, British Edition, which
-        is in the public domain. The versions read at Mass are under copyright and can’t be reprinted here, so what you
-        hear in church will be worded differently. The psalm’s response isn’t shown, and where the Lectionary uses part of
-        a verse the app shows all of it.
+        The translation is the World English Bible, British Edition, which is in the public domain. At Mass in Canada you’ll
+        hear the New Revised Standard Version, as adapted for the Canadian Lectionary. That text is under copyright, so the
+        app links to it instead of printing it. The psalm’s response isn’t shown, and where the Lectionary uses part of a
+        verse the app shows all of it.
       </p>
 
       <h2>The saints</h2>

@@ -22,6 +22,9 @@ function Verses({ reading }: { reading: Reading }) {
   )
 }
 
+/** The daily readings page that the Canadian bishops link to. */
+const OFFICIAL = 'https://readings.livingwithchrist.ca/'
+
 /** Days when the readings at your Mass may well be others. */
 const CHOICES: Record<string, string> = {
   '12-24': 'These are for the morning Mass. The Christmas Mass this evening has its own readings.',
@@ -29,12 +32,24 @@ const CHOICES: Record<string, string> = {
   '11-02': 'Other readings may be chosen for All Souls’ Day, so your parish may use different ones.',
 }
 
-export function ReadingsView({ date }: { date: string }) {
+export function ReadingsView({ date, today }: { date: string; today: string }) {
   const day = useReadings(date)
   const choice = CHOICES[date.slice(5)]
   return (
     <div className="readings">
       {choice && <p className="choice">{choice}</p>}
+      <div className="translation">
+        <p>
+          <strong>World English Bible.</strong> At Mass in Canada you’ll hear the same passages in the New Revised Standard
+          Version, so the wording here is different.
+        </p>
+        <p>
+          <a href={OFFICIAL} target="_blank" rel="noreferrer">
+            Read today’s Mass in the Canadian wording
+          </a>{' '}
+          at Living with Christ{date !== today && '. That page opens on today’s date, not the one you’re viewing'}.
+        </p>
+      </div>
       <nav className="citations" aria-label="Readings">
         {day.readings.map((r, i) => (
           <button
@@ -56,19 +71,6 @@ export function ReadingsView({ date }: { date: string }) {
           <Verses reading={r} />
         </section>
       ))}
-      <p className="note">
-        These are the day’s readings in the World English Bible, British Edition. The wording at Mass will be different,
-        because Canada’s Lectionary is under copyright. Verse numbers can differ slightly too.
-        {day.link && (
-          <>
-            {' '}
-            <a href={day.link} target="_blank" rel="noreferrer">
-              See the US Lectionary’s wording at usccb.org
-            </a>
-            .
-          </>
-        )}
-      </p>
     </div>
   )
 }

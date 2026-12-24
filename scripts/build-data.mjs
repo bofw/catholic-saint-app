@@ -114,13 +114,6 @@ function readings(date, citations, bible) {
   })
 }
 
-/** The US bishops' page for the day, or nothing if Canada reads something else. */
-function officialLink(date) {
-  if (!US && CANADA[date]) return undefined
-  const [y, m, d] = date.split('-')
-  return `https://bible.usccb.org/bible/readings/${m}${d}${y.slice(2)}.cfm`
-}
-
 // ---------------------------------------------------------------- the saints
 
 /** Closes quotation marks that a short extract leaves open, and trims a trailing comma. */
@@ -204,7 +197,6 @@ for (const [date, day] of Object.entries(days)) {
   summary[date] = { ...day, others, ...(feature && { feature }), ...(moved && { moved }) }
   ;(months[date.slice(0, 7)] ??= {})[date] = {
     readings: readings(date, citations, bible),
-    link: officialLink(date),
   }
 }
 const lines = (entries) => `{\n${entries.map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}\n`

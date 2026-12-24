@@ -40,5 +40,4 @@ export interface Reading {
 
 export interface DayReadings {
   readings: Reading[]
-  link?: string
 }
